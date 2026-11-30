@@ -99,6 +99,8 @@ struct Hdmi {
 			int c = run % 32;
 			if (c == 0) { hdr = 0; for (int k = 0; k < 4; k++) sub[k] = 0; }
 			int d0 = terc4[q0], d1 = terc4[q1], d2 = terc4[q2];
+			// CH0 D3 is the packet start flag: 0 on the first clock of a packet, 1 after (HDMI 1.4 5.2.3.1)
+			if (((d0 >> 3) & 1) != (c != 0)) bad_structure++;
 			hdr |= (uint32_t)((d0 >> 2) & 1) << c;
 			for (int k = 0; k < 4; k++) {
 				sub[k] |= (uint64_t)((d1 >> k) & 1) << (2 * c);

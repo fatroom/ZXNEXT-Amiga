@@ -174,7 +174,7 @@ always_ff @(posedge clk) begin
 		control_data <= {{1'b0, di_preamble}, {1'b0, video_preamble || di_preamble}, {vs_d1, hs_d1}};
 	end
 	data_island_data[11:4] <= packet_data[8:1];
-	data_island_data[3]    <= 1'b1;
+	data_island_data[3]    <= packet_pixel_counter != 5'd0;   // 0 on the first clock of each packet (HDMI 1.4 5.2.3.1)
 	data_island_data[2]    <= packet_data[0];
 	data_island_data[1:0]  <= {vs_d1, hs_d1};
 end
