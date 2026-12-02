@@ -57,7 +57,7 @@ for p in sorted(pins):
         out.append(f"set_property PULLUP true [get_ports {port}]")
     if p.startswith("ps2_") or p.startswith("audioext"):
         out.append(f"set_property DRIVE 16 [get_ports {port}]")
-    if p.startswith("keyb_row"):
-        out.append(f"set_property DRIVE 4 [get_ports {port}]")
+    if p.startswith("keyb_row") or p in ("sd_cs0_n_o", "sd_cs1_n_o", "sd_mosi_o", "sd_sclk_o"):
+        out.append(f"set_property DRIVE 4 [get_ports {port}]")   # as the Next's own xdc
 open("vivado/amiganext_ks3.xdc", "w").write("\n".join(out) + "\n")
 print(len(pins), "pins")

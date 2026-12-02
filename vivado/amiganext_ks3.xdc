@@ -33,6 +33,12 @@ set_false_path -to   [get_ports {keyb_row_o* joysel_o joyp7_o audio* rgb_* hsync
 set_false_path -to   [get_ports {ram_*}]
 set_false_path -from [get_ports {ram_data_io*}]
 
+# HDMI runs from its own PLL (27/135 MHz). Crossings from clk_sys are a
+# line buffer and toggle synchronisers, so the two domains are asynchronous.
+set_clock_groups -asynchronous \
+  -group [get_clocks -of_objects [get_pins clocks/mmcm/CLKOUT*]] \
+  -group [get_clocks -of_objects [get_pins clocks/pll/CLKOUT*]]
+
 
 # ---- pins
 set_property PACKAGE_PIN B4 [get_ports audioext_l_o]
@@ -392,14 +398,18 @@ set_property DRIVE 8 [get_ports {rgb_r_o[3]}]
 set_property SLEW FAST [get_ports {rgb_r_o[3]}]
 set_property PACKAGE_PIN N1 [get_ports sd_cs0_n_o]
 set_property IOSTANDARD LVTTL [get_ports sd_cs0_n_o]
+set_property DRIVE 4 [get_ports sd_cs0_n_o]
 set_property PACKAGE_PIN K2 [get_ports sd_cs1_n_o]
 set_property IOSTANDARD LVTTL [get_ports sd_cs1_n_o]
+set_property DRIVE 4 [get_ports sd_cs1_n_o]
 set_property PACKAGE_PIN L1 [get_ports sd_miso_i]
 set_property IOSTANDARD LVTTL [get_ports sd_miso_i]
 set_property PACKAGE_PIN M2 [get_ports sd_mosi_o]
 set_property IOSTANDARD LVTTL [get_ports sd_mosi_o]
+set_property DRIVE 4 [get_ports sd_mosi_o]
 set_property PACKAGE_PIN M1 [get_ports sd_sclk_o]
 set_property IOSTANDARD LVTTL [get_ports sd_sclk_o]
+set_property DRIVE 4 [get_ports sd_sclk_o]
 set_property PACKAGE_PIN A3 [get_ports vgaclk_o]
 set_property IOSTANDARD LVCMOS33 [get_ports vgaclk_o]
 set_property DRIVE 8 [get_ports vgaclk_o]
